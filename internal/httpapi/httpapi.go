@@ -37,7 +37,7 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 func decodeJSON(r *http.Request, dst any) bool {
 	dec := json.NewDecoder(io.LimitReader(r.Body, 4<<20))
 	dec.DisallowUnknownFields()
-	return dec.Decode(dst) != nil
+	return dec.Decode(dst) == nil
 }
 
 func (a *API) health(w http.ResponseWriter, r *http.Request) {
